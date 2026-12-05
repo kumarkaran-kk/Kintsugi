@@ -6083,7 +6083,7 @@ p {
     flex: 0 0 20%;
     place-items: center;
     padding: clamp(20px, 1.8vw, 32px);
-    border: 1px solid rgba(91, 0, 27, .15);
+    /* border: 1px solid rgba(91, 0, 27, .15); */
     background: rgba(255, 253, 251, .86);
     box-shadow: 0 13px 32px rgba(65, 24, 17, .045);
     user-select: none;

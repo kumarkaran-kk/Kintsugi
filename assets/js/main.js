@@ -182,6 +182,9 @@ document.querySelectorAll('[data-press-carousel]').forEach(carousel => {
   let didDrag = false;
   let suppressClick = false;
   let touchActive = false;
+  let isHovering = false;
+  let hasFocus = false;
+  let autoTimer = null;
   let resizeTimer;
 
   const readVisibleCount = () => {
@@ -239,6 +242,35 @@ document.querySelectorAll('[data-press-carousel]').forEach(carousel => {
     }
   };
 
+  const stopAuto = () => {
+    window.clearTimeout(autoTimer);
+    autoTimer = null;
+  };
+
+  const canAutoAdvance = () => (
+    !reducedMotion
+    && !document.hidden
+    && !isHovering
+    && !hasFocus
+    && pointerId === null
+    && !touchActive
+  );
+
+  const startAuto = () => {
+    stopAuto();
+    if (!canAutoAdvance()) return;
+    autoTimer = window.setTimeout(() => {
+      autoTimer = null;
+      if (canAutoAdvance()) move(1);
+      startAuto();
+    }, 4000);
+  };
+
+  const moveManually = direction => {
+    move(direction);
+    startAuto();
+  };
+
   const measure = () => {
     visibleCount = readVisibleCount();
     const styles = window.getComputedStyle(track);
@@ -261,11 +293,31 @@ document.querySelectorAll('[data-press-carousel]').forEach(carousel => {
     }
   });
 
-  previous?.addEventListener('click', () => move(-1));
-  next?.addEventListener('click', () => move(1));
+  previous?.addEventListener('click', () => moveManually(-1));
+  next?.addEventListener('click', () => moveManually(1));
+
+  carousel.addEventListener('mouseenter', () => {
+    isHovering = true;
+    stopAuto();
+  });
+  carousel.addEventListener('mouseleave', () => {
+    isHovering = false;
+    startAuto();
+  });
+  carousel.addEventListener('focusin', () => {
+    hasFocus = true;
+    stopAuto();
+  });
+  carousel.addEventListener('focusout', () => {
+    window.setTimeout(() => {
+      hasFocus = carousel.contains(document.activeElement);
+      startAuto();
+    }, 0);
+  });
 
   viewport.addEventListener('pointerdown', event => {
     if (event.pointerType === 'touch' || event.button !== 0 || isAnimating) return;
+    stopAuto();
     pointerId = event.pointerId;
     pointerStartX = event.clientX;
     pointerDeltaX = 0;
@@ -314,12 +366,14 @@ document.querySelectorAll('[data-press-carousel]').forEach(carousel => {
     if (viewport.hasPointerCapture?.(event.pointerId)) viewport.releasePointerCapture(event.pointerId);
     pointerId = null;
     settleGesture();
+    startAuto();
   };
 
   viewport.addEventListener('pointerup', finishDrag);
   viewport.addEventListener('pointercancel', finishDrag);
   viewport.addEventListener('touchstart', event => {
     if (event.touches.length !== 1 || isAnimating) return;
+    stopAuto();
     touchActive = true;
     pointerStartX = event.touches[0].clientX;
     pointerDeltaX = 0;
@@ -342,6 +396,7 @@ document.querySelectorAll('[data-press-carousel]').forEach(carousel => {
     if (!touchActive) return;
     touchActive = false;
     settleGesture();
+    startAuto();
   });
   viewport.addEventListener('touchcancel', () => {
     if (!touchActive) return;
@@ -349,6 +404,7 @@ document.querySelectorAll('[data-press-carousel]').forEach(carousel => {
     pointerDeltaX = 0;
     didDrag = false;
     settleGesture();
+    startAuto();
   });
   carousel.addEventListener('click', event => {
     if (!suppressClick || !event.target.closest('[data-press-card]')) return;
@@ -381,7 +437,12 @@ document.querySelectorAll('[data-press-carousel]').forEach(carousel => {
     resizeObserver.observe(viewport);
   }
 
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopAuto(); else startAuto();
+  });
+
   measure();
+  startAuto();
 });
 
 document.querySelectorAll('[data-plate-carousel]').forEach(carousel => {
