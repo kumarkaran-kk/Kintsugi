@@ -141,6 +141,249 @@ document.querySelectorAll('[data-home-hero]').forEach(carousel => {
   startAuto();
 });
 
+document.querySelectorAll('[data-press-carousel]').forEach(carousel => {
+  const viewport = carousel.querySelector('[data-press-viewport]');
+  const track = carousel.querySelector('[data-press-track]');
+  const previous = carousel.querySelector('[data-press-previous]');
+  const next = carousel.querySelector('[data-press-next]');
+  const status = carousel.querySelector('[data-press-status]');
+  const originals = [...carousel.querySelectorAll('[data-press-card]')];
+
+  if (!viewport || !track || originals.length < 2) return;
+
+  originals.forEach((card, index) => {
+    card.dataset.pressOriginalIndex = String(index);
+    card.setAttribute('aria-posinset', String(index + 1));
+    card.setAttribute('aria-setsize', String(originals.length));
+  });
+
+  const cloneCard = (card, position) => {
+    const clone = card.cloneNode(true);
+    clone.dataset.pressClone = position;
+    return clone;
+  };
+
+  const beforeClones = originals.map(card => cloneCard(card, 'before'));
+  const afterClones = originals.map(card => cloneCard(card, 'after'));
+  track.prepend(...beforeClones);
+  track.append(...afterClones);
+
+  const cards = [...track.querySelectorAll('[data-press-card]')];
+  const total = originals.length;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let currentIndex = total;
+  let visibleCount = 5;
+  let step = 0;
+  let isAnimating = false;
+  let queuedMovement = 0;
+  let pointerId = null;
+  let pointerStartX = 0;
+  let pointerDeltaX = 0;
+  let didDrag = false;
+  let suppressClick = false;
+  let touchActive = false;
+  let resizeTimer;
+
+  const readVisibleCount = () => {
+    if (window.innerWidth <= 600) return 1;
+    if (window.innerWidth <= 1050) return 3;
+    return 5;
+  };
+
+  const updateAccessibility = () => {
+    cards.forEach((card, index) => {
+      const visible = index >= currentIndex && index < currentIndex + visibleCount;
+      card.tabIndex = visible ? 0 : -1;
+    });
+
+    if (status) {
+      const first = Number(cards[currentIndex]?.dataset.pressOriginalIndex || 0) + 1;
+      status.textContent = `Showing publication ${first} of ${total}`;
+    }
+  };
+
+  const setTrackPosition = (animate, dragOffset = 0) => {
+    track.style.transition = animate
+      ? `transform ${reducedMotion ? 1 : 520}ms cubic-bezier(.65, 0, .35, 1)`
+      : 'none';
+    track.style.transform = `translate3d(${(-currentIndex * step) + dragOffset}px, 0, 0)`;
+  };
+
+  const normalizeLoopPosition = () => {
+    if (currentIndex >= total * 2) currentIndex -= total;
+    if (currentIndex < total) currentIndex += total;
+    setTrackPosition(false);
+    updateAccessibility();
+  };
+
+  const move = direction => {
+    const amount = direction < 0 ? -1 : 1;
+    if (isAnimating) {
+      queuedMovement += amount;
+      return;
+    }
+
+    isAnimating = true;
+    currentIndex += amount;
+    updateAccessibility();
+    setTrackPosition(!reducedMotion);
+
+    if (reducedMotion) {
+      isAnimating = false;
+      normalizeLoopPosition();
+      if (queuedMovement !== 0) {
+        const queuedDirection = queuedMovement < 0 ? -1 : 1;
+        queuedMovement -= queuedDirection;
+        window.requestAnimationFrame(() => move(queuedDirection));
+      }
+    }
+  };
+
+  const measure = () => {
+    visibleCount = readVisibleCount();
+    const styles = window.getComputedStyle(track);
+    const gap = Number.parseFloat(styles.columnGap || styles.gap) || 0;
+    const cardWidth = (viewport.clientWidth - (gap * (visibleCount - 1))) / visibleCount;
+    cards.forEach(card => { card.style.flexBasis = `${cardWidth}px`; });
+    step = cardWidth + gap;
+    normalizeLoopPosition();
+  };
+
+  track.addEventListener('transitionend', event => {
+    if (event.propertyName !== 'transform') return;
+    isAnimating = false;
+    normalizeLoopPosition();
+
+    if (queuedMovement !== 0) {
+      const direction = queuedMovement < 0 ? -1 : 1;
+      queuedMovement -= direction;
+      window.requestAnimationFrame(() => move(direction));
+    }
+  });
+
+  previous?.addEventListener('click', () => move(-1));
+  next?.addEventListener('click', () => move(1));
+
+  viewport.addEventListener('pointerdown', event => {
+    if (event.pointerType === 'touch' || event.button !== 0 || isAnimating) return;
+    pointerId = event.pointerId;
+    pointerStartX = event.clientX;
+    pointerDeltaX = 0;
+    didDrag = false;
+    track.style.transition = 'none';
+    carousel.classList.add('is-pointer-down');
+  });
+
+  viewport.addEventListener('pointermove', event => {
+    if (event.pointerType === 'touch') return;
+    if (pointerId !== event.pointerId) return;
+    pointerDeltaX = event.clientX - pointerStartX;
+    if (Math.abs(pointerDeltaX) > 6 && !didDrag) {
+      didDrag = true;
+      carousel.classList.add('is-dragging');
+      viewport.setPointerCapture?.(event.pointerId);
+    }
+    if (!didDrag) return;
+    event.preventDefault();
+    setTrackPosition(false, pointerDeltaX);
+  });
+
+  const settleGesture = () => {
+    carousel.classList.remove('is-pointer-down');
+    carousel.classList.remove('is-dragging');
+
+    if (!didDrag) {
+      setTrackPosition(false);
+      return;
+    }
+
+    suppressClick = true;
+    const threshold = Math.min(70, step * .18);
+    if (Math.abs(pointerDeltaX) >= threshold) {
+      move(pointerDeltaX < 0 ? 1 : -1);
+    } else {
+      isAnimating = true;
+      setTrackPosition(true);
+    }
+
+    window.setTimeout(() => { suppressClick = false; }, 400);
+  };
+
+  const finishDrag = event => {
+    if (event.pointerType === 'touch' || pointerId !== event.pointerId) return;
+    if (viewport.hasPointerCapture?.(event.pointerId)) viewport.releasePointerCapture(event.pointerId);
+    pointerId = null;
+    settleGesture();
+  };
+
+  viewport.addEventListener('pointerup', finishDrag);
+  viewport.addEventListener('pointercancel', finishDrag);
+  viewport.addEventListener('touchstart', event => {
+    if (event.touches.length !== 1 || isAnimating) return;
+    touchActive = true;
+    pointerStartX = event.touches[0].clientX;
+    pointerDeltaX = 0;
+    didDrag = false;
+    track.style.transition = 'none';
+    carousel.classList.add('is-pointer-down');
+  }, { passive: true });
+  viewport.addEventListener('touchmove', event => {
+    if (!touchActive || event.touches.length !== 1) return;
+    pointerDeltaX = event.touches[0].clientX - pointerStartX;
+    if (Math.abs(pointerDeltaX) > 6 && !didDrag) {
+      didDrag = true;
+      carousel.classList.add('is-dragging');
+    }
+    if (!didDrag) return;
+    event.preventDefault();
+    setTrackPosition(false, pointerDeltaX);
+  }, { passive: false });
+  viewport.addEventListener('touchend', () => {
+    if (!touchActive) return;
+    touchActive = false;
+    settleGesture();
+  });
+  viewport.addEventListener('touchcancel', () => {
+    if (!touchActive) return;
+    touchActive = false;
+    pointerDeltaX = 0;
+    didDrag = false;
+    settleGesture();
+  });
+  carousel.addEventListener('click', event => {
+    if (!suppressClick || !event.target.closest('[data-press-card]')) return;
+    event.preventDefault();
+    event.stopPropagation();
+  }, true);
+
+  window.addEventListener('resize', () => {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => {
+      isAnimating = false;
+      queuedMovement = 0;
+      measure();
+    }, 120);
+  });
+
+  if ('ResizeObserver' in window) {
+    let observedWidth = 0;
+    const resizeObserver = new ResizeObserver(entries => {
+      const nextWidth = Math.round(entries[0]?.contentRect.width || 0);
+      if (!nextWidth || nextWidth === observedWidth) return;
+      observedWidth = nextWidth;
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        isAnimating = false;
+        queuedMovement = 0;
+        measure();
+      }, 40);
+    });
+    resizeObserver.observe(viewport);
+  }
+
+  measure();
+});
+
 document.querySelectorAll('[data-plate-carousel]').forEach(carousel => {
   const slides = JSON.parse(carousel.dataset.slides || '[]');
   const large = carousel.querySelector('.plate-viewport-large');

@@ -6,6 +6,19 @@ require_once __DIR__ . '/config.php';
 $products = kintsugi_products();
 
 $lookProduct = $products['royal-opulence'];
+$pressFeatures = [
+    ['Hindustan Times', 'assets/images/press/hindustan-times.png', 'https://www.hindustantimes.com/genesis/the-story-of-dinnerware-kintsugi-where-japanese-inspiration-meets-the-warmth-of-indian-dining-101796021619969.html'],
+    ['The Wire', 'assets/images/press/the-wire.png', 'https://thewire.in/ptiprnews/the-story-of-dinnerware-kintsugi-where-japanese-inspiration-meets-the-warmth-of-indian-dining'],
+    ['The Tribune', 'assets/images/press/tribune-india.png', 'https://www.tribuneindia.com/news/business/the-story-of-dinnerware-kintsugi-where-japanese-inspiration-meets-the-warmth-of-indian-dining/'],
+    ['ANI', 'assets/images/press/ani.png', 'https://www.aninews.in/news/business/the-story-of-dinnerware-kintsugi-where-japanese-inspiration-meets-the-warmth-of-indian-dining20261128105105/'],
+    ['Press Trust of India', 'assets/images/press/pti.png', 'https://www.ptinews.com/press-release/the-story-of-dinnerware-kintsugi-where-japanese-inspiration-meets-the-warmth-of-indian-dining/4300922'],
+    ['Lokmat Times', 'assets/images/press/lokmat-times.png', 'https://www.lokmattimes.com/business/dinnerware-kintsugi-introduces-contemporary-tableware-inspired-by-japanese-art-and-indian-dining-culture-a001-w01/'],
+    ['UAE Times', 'assets/images/press/uae-times.png', 'https://www.uaetimes.news/news/the-story-of-dinnerware-kintsugi-where-japanese-inspiration-meets-the-warmth-of-indian-dining20261128105100/'],
+    ['Birmingham All News Network', 'assets/images/press/birmingham-all-news-network.png', 'https://www.birminghamallnewsnetwork.com/news/the-story-of-dinnerware-kintsugi-where-japanese-inspiration-meets-the-warmth-of-indian-dining20261128105100/'],
+    ['White House News Time', 'assets/images/press/white-house-news-time.png', 'https://www.whitehousenewstime.com/news/the-story-of-dinnerware-kintsugi-where-japanese-inspiration-meets-the-warmth-of-indian-dining20261128105100/'],
+    ['Middle East Times', 'assets/images/press/middle-east-times.png', 'https://www.middleeasttimes.news/news/the-story-of-dinnerware-kintsugi-where-japanese-inspiration-meets-the-warmth-of-indian-dining20261128105100/'],
+    ['New York Despatch', 'assets/images/press/new-york-despatch.png', 'https://www.newyorkdespatch.com/news/the-story-of-dinnerware-kintsugi-where-japanese-inspiration-meets-the-warmth-of-indian-dining20261128105100/'],
+];
 $pageTitle = 'Luxury Tableware';
 $pageDescription = 'Beauty lives in the everyday. Discover Kintsugi tableware for moments worth gathering around.';
 $pageKey = 'home';
@@ -109,6 +122,33 @@ require __DIR__ . '/includes/header.php';
                         </a>
                     <?php endforeach; ?>
                 </div>
+            </div>
+        </section>
+
+        <section class="press-feature section-pad" id="press-coverage" aria-labelledby="press-feature-title">
+            <header class="press-feature-heading">
+                <p class="eyebrow">Featured On</p>
+                <h2 id="press-feature-title">Kintsugi in the Spotlight</h2>
+                <p class="press-feature-subheading">Bringing Beauty to Everyday Conversations.</p>
+                <p class="press-feature-description">From thoughtful design and contemporary tableware to the art of everyday living, Kintsugi's philosophy is finding its way into conversations across lifestyle, home and design publications. Explore the platforms that have featured our journey of bringing beauty and meaning to everyday moments.</p>
+            </header>
+            <div class="press-carousel" data-press-carousel role="region" aria-roledescription="carousel" aria-label="Kintsugi press coverage">
+                <button class="press-carousel-arrow press-carousel-arrow--previous" type="button" data-press-previous aria-label="Show previous publication">
+                    <span aria-hidden="true">&#8592;</span>
+                </button>
+                <div class="press-carousel-viewport" data-press-viewport>
+                    <div class="press-carousel-track" data-press-track>
+                        <?php foreach ($pressFeatures as [$publication, $logo, $articleUrl]): ?>
+                            <a class="press-card" data-press-card href="<?= htmlspecialchars($articleUrl) ?>" target="_blank" rel="noopener noreferrer" aria-label="Read Kintsugi coverage on <?= htmlspecialchars($publication) ?> (opens in a new tab)">
+                                <img src="<?= htmlspecialchars($logo) ?>" alt="<?= htmlspecialchars($publication) ?>" loading="eager" decoding="async" draggable="false">
+                            </a>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+                <button class="press-carousel-arrow press-carousel-arrow--next" type="button" data-press-next aria-label="Show next publication">
+                    <span aria-hidden="true">&#8594;</span>
+                </button>
+                <p class="visually-hidden" data-press-status aria-live="polite"></p>
             </div>
         </section>
 
