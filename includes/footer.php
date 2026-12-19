@@ -26,6 +26,9 @@
         <div class="footer-bar"><span class="footer-copyright">2026 Kintsugi All rights reserved</span><span class="footer-payments" role="img" aria-label="Accepted payment methods"></span><span class="footer-legal"><a href="#">Terms And Condition</a><i></i><a href="#">Privacy Policy</a></span></div>
     </footer>
     <script src="assets/js/main.js"></script>
+    <?php if (!empty($christmasActive) && $pageKey === 'home'): ?>
+        <script src="assets/js/christmas.js" defer></script>
+    <?php endif; ?>
 </body>
 
 </html>

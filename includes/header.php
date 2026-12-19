@@ -44,6 +44,9 @@ function nav_active(string $key, string $currentPage): string
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Afacad:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/style.css">
+    <?php if (!empty($christmasActive) && $pageKey === 'home'): ?>
+        <link rel="stylesheet" href="assets/css/christmas.css">
+    <?php endif; ?>
 </head>
 
 <body class="<?= htmlspecialchars($bodyClass) ?>">

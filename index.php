@@ -22,6 +22,10 @@ $pressFeatures = [
 $pageTitle = 'Luxury Tableware';
 $pageDescription = 'Beauty lives in the everyday. Discover Kintsugi tableware for moments worth gathering around.';
 $pageKey = 'home';
+$christmasNow = new DateTimeImmutable('now', new DateTimeZone('Asia/Kolkata'));
+$christmasActive = $christmasNow >= new DateTimeImmutable('2026-12-19 00:00:00', new DateTimeZone('Asia/Kolkata'))
+    && $christmasNow < new DateTimeImmutable('2027-01-02 00:00:00', new DateTimeZone('Asia/Kolkata'));
+$bodyClass = $christmasActive ? 'home-page christmas-home' : 'home-page';
 require __DIR__ . '/includes/header.php';
 ?>
     <main>
@@ -55,6 +59,21 @@ require __DIR__ . '/includes/header.php';
                     </div>
                 </article>
             </div>
+            <?php if ($christmasActive): ?>
+                <div class="christmas-hero-decor" aria-hidden="true">
+                    <span class="christmas-hero-corner christmas-hero-corner--left"></span>
+                    <span class="christmas-hero-corner christmas-hero-corner--right"></span>
+                    <span class="christmas-hero-spark christmas-hero-spark--one">✦</span>
+                    <span class="christmas-hero-spark christmas-hero-spark--two">✧</span>
+                    <span class="christmas-hero-spark christmas-hero-spark--three">✦</span>
+                </div>
+                <div class="christmas-hero-greeting" aria-label="Merry Christmas from Kintsugi">
+                    <span aria-hidden="true">✦</span>
+                    <strong>Merry Christmas</strong>
+                    <small>from Kintsugi</small>
+                    <span aria-hidden="true">✦</span>
+                </div>
+            <?php endif; ?>
             <button class="hero-arrow hero-arrow--prev" type="button" data-hero-prev aria-label="Show previous banner"><span aria-hidden="true">&#8592;</span></button>
             <button class="hero-arrow hero-arrow--next" type="button" data-hero-next aria-label="Show next banner"><span aria-hidden="true">&#8594;</span></button>
             <div class="hero-pagination" aria-label="Choose a banner">
@@ -63,6 +82,43 @@ require __DIR__ . '/includes/header.php';
                 <button type="button" data-hero-dot="2" aria-label="Show Royal Opulence banner" aria-current="false"></button>
             </div>
         </section>
+
+        <?php if ($christmasActive): ?>
+            <div class="christmas-invitation" data-christmas-invitation hidden>
+                <button class="christmas-invitation-toggle" type="button" data-christmas-toggle aria-label="Open the Golden Moment Christmas experience" aria-haspopup="dialog" aria-controls="christmas-experience">
+                    <span class="christmas-invitation-seal" aria-hidden="true"><span>✦</span></span>
+                    <span class="christmas-invitation-label">Merry Christmas<small>Light the golden moment <span aria-hidden="true">↗</span></small></span>
+                </button>
+            </div>
+            <dialog class="christmas-experience" id="christmas-experience" data-christmas-dialog aria-labelledby="christmas-experience-title" aria-describedby="christmas-experience-instructions">
+                <button class="christmas-experience-close" type="button" data-christmas-close aria-label="Close the Christmas experience">&times;</button>
+                <div class="christmas-experience-copy">
+                    <p class="christmas-experience-eyebrow">Merry Christmas from Kintsugi <span aria-hidden="true">✦</span> 2026</p>
+                    <h2 id="christmas-experience-title">Merry<br>Christmas.</h2>
+                    <p class="christmas-experience-instructions" id="christmas-experience-instructions" data-christmas-instructions>Light the moments that matter. Touch the three golden details on the table to reveal a wish for the season.</p>
+                    <div class="christmas-experience-progress" aria-hidden="true"><i></i><i></i><i></i></div>
+                    <p class="christmas-experience-count" data-christmas-progress role="status" aria-live="polite">0 of 3 lights kindled</p>
+                    <div class="christmas-experience-finale" data-christmas-finale aria-live="polite" hidden>
+                        <p class="christmas-experience-wish">Merry Christmas from Kintsugi.<br>May every gathering become a beautiful memory.</p>
+                        <a href="collections.php">Explore the collections <span aria-hidden="true">↗</span></a>
+                        <button type="button" data-christmas-reset>Experience it again</button>
+                    </div>
+                </div>
+                <div class="christmas-experience-scene" data-christmas-scene>
+                    <img src="assets/images/home/real-royal-detail.webp" alt="Royal Opulence porcelain and golden table setting" width="1080" height="1080" loading="eager">
+                    <svg class="christmas-experience-trails" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                        <path class="christmas-trail christmas-trail--one" pathLength="100" d="M26 28 Q40 29 51 50" />
+                        <path class="christmas-trail christmas-trail--two" pathLength="100" d="M74 31 Q62 34 51 50" />
+                        <path class="christmas-trail christmas-trail--three" pathLength="100" d="M51 50 Q61 67 38 76" />
+                    </svg>
+                    <span class="christmas-experience-heart" aria-hidden="true">✦</span>
+                    <button class="christmas-light christmas-light--one" type="button" data-christmas-light="1" aria-label="Light the wish for warmth" aria-pressed="false"><span aria-hidden="true">✦</span><small>Warmth</small></button>
+                    <button class="christmas-light christmas-light--two" type="button" data-christmas-light="2" aria-label="Light the wish for wonder" aria-pressed="false"><span aria-hidden="true">✦</span><small>Wonder</small></button>
+                    <button class="christmas-light christmas-light--three" type="button" data-christmas-light="3" aria-label="Light the wish for togetherness" aria-pressed="false"><span aria-hidden="true">✦</span><small>Togetherness</small></button>
+                    <span class="christmas-experience-scene-caption" aria-hidden="true">A season to gather, a table to remember</span>
+                </div>
+            </dialog>
+        <?php endif; ?>
 
         <section class="intro section-pad">
             <p class="eyebrow">Fine Porcelain</p>

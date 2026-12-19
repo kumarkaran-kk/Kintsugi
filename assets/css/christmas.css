@@ -1,0 +1,402 @@
+/* The Golden Moment: homepage only, removed automatically on 2 January 2027 IST. */
+.christmas-home .hero-carousel { isolation: isolate; }
+
+.christmas-hero-decor {
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 8% 12%, rgba(229, 174, 76, .14), transparent 19%),
+        radial-gradient(circle at 91% 82%, rgba(250, 204, 112, .12), transparent 22%);
+}
+
+.christmas-hero-corner {
+    position: absolute;
+    top: clamp(18px, 2.7vw, 48px);
+    width: clamp(75px, 8vw, 145px);
+    height: clamp(75px, 8vw, 145px);
+    opacity: .78;
+    filter: drop-shadow(0 0 8px rgba(237, 189, 93, .45));
+}
+
+.christmas-hero-corner--left {
+    left: clamp(17px, 3vw, 54px);
+    border-top: 1px solid #f3cf8d;
+    border-left: 1px solid #f3cf8d;
+}
+
+.christmas-hero-corner--right {
+    right: clamp(17px, 3vw, 54px);
+    border-top: 1px solid #f3cf8d;
+    border-right: 1px solid #f3cf8d;
+}
+
+.christmas-hero-corner::before,
+.christmas-hero-corner::after {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border: 1px solid #f3cf8d;
+    transform: rotate(45deg);
+    content: '';
+}
+
+.christmas-hero-corner--left::before { top: -3px; right: -3px; }
+.christmas-hero-corner--left::after { bottom: -3px; left: -3px; }
+.christmas-hero-corner--right::before { top: -3px; left: -3px; }
+.christmas-hero-corner--right::after { right: -3px; bottom: -3px; }
+
+.christmas-hero-spark {
+    position: absolute;
+    color: #ffe2a2;
+    font: 400 clamp(19px, 2vw, 32px)/1 'Cormorant Garamond', serif;
+    text-shadow: 0 0 15px rgba(255, 210, 116, .9), 0 0 35px rgba(235, 155, 53, .58);
+    animation: christmas-breathe 5s ease-in-out infinite;
+}
+
+.christmas-hero-spark--one { top: 19%; left: 18%; }
+.christmas-hero-spark--two { top: 27%; right: 21%; animation-delay: -1.5s; }
+.christmas-hero-spark--three { bottom: 23%; left: 13%; animation-delay: -3.2s; }
+
+.christmas-hero-greeting {
+    position: absolute;
+    z-index: 4;
+    top: clamp(24px, 3.5vw, 54px);
+    left: 50%;
+    display: flex;
+    align-items: center;
+    gap: clamp(10px, 1.5vw, 22px);
+    color: #fff5df;
+    text-align: center;
+    text-shadow: 0 2px 13px rgba(43, 4, 12, .9);
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.christmas-hero-greeting strong {
+    font: 500 clamp(27px, 2.5vw, 43px)/1 'Cormorant Garamond', serif;
+    letter-spacing: .025em;
+    white-space: nowrap;
+}
+
+.christmas-hero-greeting small {
+    align-self: flex-end;
+    margin-bottom: 4px;
+    color: #ffdfa3;
+    font: 500 9px/1.2 Inter, sans-serif;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.christmas-hero-greeting > span { color: #ffd78a; font-size: 17px; animation: christmas-breathe 4s ease-in-out infinite; }
+.christmas-hero-greeting > span:last-child { animation-delay: -2s; }
+
+.christmas-invitation {
+    position: fixed;
+    z-index: 80;
+    right: clamp(18px, 3vw, 52px);
+    bottom: clamp(18px, 3vw, 45px);
+}
+
+.christmas-invitation[hidden] { display: none; }
+.christmas-invitation:not([hidden]) { animation: christmas-reveal .4s ease-out both; }
+
+.christmas-invitation-toggle {
+    display: flex;
+    min-width: 234px;
+    min-height: 64px;
+    align-items: center;
+    gap: 11px;
+    padding: 7px 18px 7px 7px;
+    border: 1px solid rgba(246, 213, 148, .88);
+    border-radius: 40px;
+    background: rgba(76, 4, 26, .9);
+    box-shadow: 0 14px 38px rgba(21, 3, 10, .28), inset 0 0 0 3px rgba(255, 241, 211, .07);
+    color: #fff7e9;
+    text-align: left;
+    cursor: pointer;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: background-color .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+
+.christmas-invitation-toggle:hover,
+.christmas-invitation-toggle:focus-visible {
+    background: #720b2b;
+    box-shadow: 0 15px 44px rgba(21, 3, 10, .34), 0 0 0 3px rgba(233, 191, 108, .21);
+    transform: translateY(-3px);
+}
+
+.christmas-invitation-seal {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    place-items: center;
+    border: 1px solid rgba(255, 222, 164, .9);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(226, 174, 86, .25), transparent 70%);
+    color: #ffe0a1;
+    font: 400 25px/1 'Cormorant Garamond', serif;
+    box-shadow: 0 0 19px rgba(238, 187, 89, .24);
+}
+
+.christmas-invitation-seal span { animation: christmas-orbit 14s linear infinite; }
+.christmas-invitation-label { font: 600 15px/1.08 'Cormorant Garamond', serif; letter-spacing: .06em; text-transform: uppercase; }
+.christmas-invitation-label small { display: block; margin-top: 6px; color: #eac995; font: 500 9px/1.2 Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+
+body.christmas-dialog-open { overflow: hidden; }
+
+.christmas-experience:not([open]) { display: none; }
+
+.christmas-experience[open] {
+    position: fixed;
+    display: grid;
+    width: min(1060px, calc(100vw - 42px));
+    max-width: none;
+    max-height: min(680px, calc(100dvh - 42px));
+    grid-template-columns: minmax(0, .83fr) minmax(0, 1.17fr);
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+    border: 1px solid #d4ad6b;
+    background: #f9f2e9;
+    box-shadow: 0 32px 90px rgba(18, 0, 7, .42);
+    color: #fff9ed;
+}
+
+.christmas-experience::backdrop {
+    background: rgba(26, 4, 12, .79);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.christmas-experience-close {
+    position: absolute;
+    z-index: 10;
+    top: 17px;
+    right: 17px;
+    display: grid;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    place-items: center;
+    border: 1px solid rgba(255, 246, 221, .86);
+    border-radius: 50%;
+    background: rgba(66, 3, 22, .86);
+    color: #fff7e8;
+    font: 300 27px/1 Inter, sans-serif;
+    cursor: pointer;
+    transition: transform .25s ease, background-color .25s ease;
+}
+
+.christmas-experience-close:hover,
+.christmas-experience-close:focus-visible { background: #7a0a2c; transform: scale(1.06); }
+
+.christmas-experience-copy {
+    position: relative;
+    display: flex;
+    min-height: 545px;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(46px, 4.8vw, 75px) clamp(30px, 4vw, 65px);
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 18% 4%, rgba(228, 170, 76, .17), transparent 33%),
+        radial-gradient(circle at 94% 97%, rgba(218, 153, 68, .11), transparent 29%),
+        #4e061c;
+}
+
+.christmas-experience-copy::before,
+.christmas-experience-copy::after {
+    position: absolute;
+    width: 45px;
+    height: 45px;
+    border-color: rgba(230, 187, 116, .71);
+    border-style: solid;
+    content: '';
+    pointer-events: none;
+}
+
+.christmas-experience-copy::before { top: 19px; left: 19px; border-width: 1px 0 0 1px; }
+.christmas-experience-copy::after { right: 19px; bottom: 19px; border-width: 0 1px 1px 0; }
+
+.christmas-experience-eyebrow {
+    margin: 0 0 22px;
+    color: #e8bb75;
+    font: 500 10px/1.5 Inter, sans-serif;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+}
+
+.christmas-experience-eyebrow span { margin-inline: 5px; font-size: 15px; }
+
+.christmas-experience-copy h2 {
+    margin: 0;
+    color: #fff5e7;
+    font: 500 clamp(45px, 4vw, 64px)/.92 'Cormorant Garamond', serif;
+    letter-spacing: -.035em;
+}
+
+.christmas-experience-instructions {
+    max-width: 350px;
+    margin: 24px 0 0;
+    color: #f1dac0;
+    font: 400 16px/1.55 Afacad, sans-serif;
+}
+
+.christmas-experience-progress { display: flex; gap: 10px; margin-top: 39px; }
+.christmas-experience-progress i { width: 35px; height: 2px; background: rgba(235, 190, 123, .32); transition: background-color .45s ease, box-shadow .45s ease; }
+.christmas-experience-progress i.is-lit { background: #eac27e; box-shadow: 0 0 10px rgba(238, 194, 126, .8); }
+.christmas-experience-count { margin: 12px 0 0; color: #efc883; font: 500 10px/1.4 Inter, sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+
+.christmas-experience-finale[hidden] { display: none; }
+.christmas-experience-finale { margin-top: 23px; animation: christmas-reveal .6s ease both; }
+.christmas-experience-wish { margin: 0 0 19px; color: #fff5e5; font: 500 23px/1.07 'Cormorant Garamond', serif; }
+.christmas-experience-finale a { display: inline-flex; min-height: 42px; align-items: center; gap: 12px; padding: 10px 16px; border: 1px solid #e4bc7e; color: #fff5e5; font: 500 10px/1.3 Inter, sans-serif; letter-spacing: .08em; text-decoration: none; text-transform: uppercase; }
+.christmas-experience-finale a:hover,
+.christmas-experience-finale a:focus-visible { background: #e4bc7e; color: #4e061c; }
+.christmas-experience-finale button { display: block; margin-top: 14px; padding: 4px 0; border: 0; background: transparent; color: #e4bc7e; font: 400 11px/1.3 Inter, sans-serif; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+
+.christmas-experience-scene {
+    position: relative;
+    min-height: 545px;
+    overflow: hidden;
+    background: #d8c5a4;
+    --glow-x: 50%;
+    --glow-y: 50%;
+}
+
+.christmas-experience-scene img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; transition: filter 1s ease, transform 1s ease; }
+.christmas-experience-scene.is-complete img { filter: saturate(1.13) brightness(1.1); transform: scale(1.035); }
+
+.christmas-experience-scene::before {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background: radial-gradient(circle 160px at var(--glow-x) var(--glow-y), rgba(255, 222, 147, .35), transparent 75%);
+    content: '';
+    pointer-events: none;
+}
+
+.christmas-experience-scene::after {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(40, 13, 12, .25), transparent 28%, transparent 67%, rgba(45, 13, 11, .49));
+    content: '';
+    pointer-events: none;
+}
+
+.christmas-experience-trails { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.christmas-trail { fill: none; stroke: #f9db98; stroke-width: .45; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; filter: drop-shadow(0 0 4px #e7ae55) drop-shadow(0 0 8px #a85228); transition: stroke-dashoffset .8s cubic-bezier(.25, .65, .2, 1); }
+.christmas-experience-scene.is-lit-1 .christmas-trail--one,
+.christmas-experience-scene.is-lit-2 .christmas-trail--two,
+.christmas-experience-scene.is-lit-3 .christmas-trail--three { stroke-dashoffset: 0; }
+
+.christmas-experience-heart { position: absolute; z-index: 3; top: 50%; left: 51%; color: #ffdf97; font: 400 37px/1 'Cormorant Garamond', serif; opacity: .45; text-shadow: 0 0 18px #d6994f; transform: translate(-50%, -50%) scale(.7); transition: opacity .5s ease, transform .5s ease; pointer-events: none; }
+.christmas-experience-scene.is-complete .christmas-experience-heart { opacity: 1; transform: translate(-50%, -50%) scale(1.7); animation: christmas-breathe 3s ease-in-out infinite; }
+
+.christmas-light {
+    position: absolute;
+    z-index: 4;
+    display: grid;
+    width: 57px;
+    height: 57px;
+    padding: 0;
+    place-items: center;
+    border: 1px solid rgba(255, 226, 166, .94);
+    border-radius: 50%;
+    background: rgba(71, 5, 27, .85);
+    box-shadow: 0 0 0 7px rgba(250, 218, 154, .13), 0 0 28px rgba(241, 177, 75, .53), inset 0 0 13px rgba(254, 217, 143, .2);
+    color: #f8d894;
+    font: 400 30px/1 'Cormorant Garamond', serif;
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+    transition: background-color .3s ease, box-shadow .3s ease, color .3s ease, scale .3s ease;
+    animation: christmas-light-pulse 2.8s ease-in-out infinite;
+}
+
+.christmas-light:hover,
+.christmas-light:focus-visible { scale: 1.14; box-shadow: 0 0 0 10px rgba(250, 218, 154, .2), 0 0 38px rgba(241, 177, 75, .9); }
+.christmas-light[aria-pressed="true"] { background: #e7b969; box-shadow: 0 0 0 10px rgba(255, 230, 170, .29), 0 0 49px 13px rgba(245, 197, 103, .75); color: #58061f; animation: none; }
+.christmas-light--one { top: 28%; left: 26%; }
+.christmas-light--two { top: 31%; left: 74%; animation-delay: -1s; }
+.christmas-light--three { top: 76%; left: 38%; animation-delay: -2s; }
+
+.christmas-light small { position: absolute; top: calc(100% + 12px); left: 50%; padding: 5px 9px; background: rgba(73, 5, 23, .9); color: #fff4dc; font: 500 9px/1.2 Inter, sans-serif; letter-spacing: .1em; opacity: 0; pointer-events: none; text-transform: uppercase; transform: translateX(-50%); transition: opacity .25s ease; }
+.christmas-light:hover small,
+.christmas-light:focus-visible small,
+.christmas-light[aria-pressed="true"] small { opacity: 1; }
+
+.christmas-experience-scene-caption { position: absolute; z-index: 3; right: 25px; bottom: 24px; left: 25px; color: #fff4df; font: 500 10px/1.3 Inter, sans-serif; letter-spacing: .2em; text-align: center; text-shadow: 0 1px 9px rgba(37, 5, 11, .9); text-transform: uppercase; pointer-events: none; }
+
+.christmas-particle { position: absolute; z-index: 5; width: 5px; height: 5px; border-radius: 50%; background: #ffe9ad; box-shadow: 0 0 9px 3px #edbd69; pointer-events: none; animation: christmas-burst .8s ease-out forwards; }
+
+.christmas-home .intro,
+.christmas-home .category-section,
+.christmas-home .press-feature { position: relative; }
+.christmas-home .intro::before,
+.christmas-home .press-feature::before { position: absolute; top: 15px; left: 50%; color: #bb8d49; content: '✧  ✦  ✧'; font: 500 15px/1 'Cormorant Garamond', serif; letter-spacing: .35em; pointer-events: none; transform: translateX(-50%); }
+.christmas-home .category-section::before { position: absolute; z-index: 1; top: 16px; left: 50%; width: min(150px, 28vw); height: 1px; background: linear-gradient(90deg, transparent, #caa568, transparent); content: ''; pointer-events: none; transform: translateX(-50%); }
+
+@keyframes christmas-breathe { 0%, 100% { opacity: .48; } 50% { opacity: 1; } }
+@keyframes christmas-orbit { to { transform: rotate(360deg); } }
+@keyframes christmas-light-pulse { 0%, 100% { box-shadow: 0 0 0 7px rgba(250, 218, 154, .12), 0 0 25px rgba(241, 177, 75, .5); } 50% { box-shadow: 0 0 0 12px rgba(250, 218, 154, .2), 0 0 38px rgba(241, 177, 75, .75); } }
+@keyframes christmas-reveal { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes christmas-burst { from { opacity: 1; transform: translate(0, 0) scale(1); } to { opacity: 0; transform: translate(var(--spark-x), var(--spark-y)) scale(.2); } }
+
+@media (max-width: 760px) {
+    .christmas-hero-greeting { top: 31px; gap: 8px; }
+    .christmas-hero-greeting strong { font-size: clamp(25px, 7vw, 34px); }
+    .christmas-hero-greeting small { display: none; }
+    .christmas-hero-greeting > span { font-size: 12px; }
+    .christmas-hero-corner { top: 13px; width: 58px; height: 58px; }
+    .christmas-hero-spark--one { top: 25%; left: 14%; }
+    .christmas-hero-spark--two { top: 37%; right: 15%; }
+    .christmas-hero-spark--three { bottom: 22%; left: 8%; }
+    .christmas-invitation { right: 14px; bottom: 16px; }
+    .christmas-invitation-toggle { width: auto; min-width: 164px; height: 58px; min-height: 0; gap: 8px; padding: 4px 12px 4px 4px; border-radius: 32px; }
+    .christmas-invitation-seal { width: 47px; height: 47px; flex-basis: 47px; font-size: 23px; }
+    .christmas-invitation-label { font-size: 14px; }
+    .christmas-invitation-label small { display: none; }
+
+    .christmas-experience[open] { width: min(480px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); grid-template-columns: minmax(0, 1fr); }
+    .christmas-experience-copy { min-height: 0; padding: 33px 31px 27px; }
+    .christmas-experience-copy::before { top: 12px; left: 12px; width: 23px; height: 23px; }
+    .christmas-experience-copy::after { display: none; }
+    .christmas-experience-eyebrow { margin-bottom: 13px; font-size: 8px; }
+    .christmas-experience-copy h2 { font-size: clamp(35px, 10vw, 50px); }
+    .christmas-experience-instructions { margin-top: 12px; font-size: 14px; line-height: 1.38; }
+    .christmas-experience-progress { margin-top: 15px; }
+    .christmas-experience-count { margin-top: 8px; font-size: 9px; }
+    .christmas-experience-finale { margin-top: 12px; }
+    .christmas-experience-wish { margin-bottom: 12px; font-size: 19px; }
+    .christmas-experience-scene { min-height: 0; aspect-ratio: 1.16 / 1; }
+    .christmas-experience-close { top: 11px; right: 11px; width: 34px; height: 34px; font-size: 23px; }
+    .christmas-light { width: 45px; height: 45px; font-size: 25px; }
+    .christmas-light small { top: calc(100% + 9px); font-size: 8px; }
+    .christmas-experience-scene-caption { bottom: 12px; font-size: 8px; }
+}
+
+@media (max-width: 370px) {
+    .christmas-experience-copy { padding: 25px 22px 19px; }
+    .christmas-experience-copy h2 { font-size: 35px; }
+    .christmas-experience-scene { aspect-ratio: 1.35 / 1; }
+    .christmas-experience-scene-caption { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .christmas-hero-spark,
+    .christmas-hero-greeting > span,
+    .christmas-invitation-seal span,
+    .christmas-light,
+    .christmas-experience-heart { animation: none !important; }
+    .christmas-trail,
+    .christmas-experience-finale,
+    .christmas-experience-scene img,
+    .christmas-invitation-toggle { transition: none !important; }
+}
